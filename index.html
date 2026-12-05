@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdul Hadi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: hero with drifting colour and a pointer-reactive dot grid over a three-block launcher grid. Left aligned text, generous space. */
+:root{
+  --bg:#f4f6ff; --surface:#ffffff; --fg:#0b1230; --muted:#56608a; --line:#dde2f5;
+  --accent:#2b4bff; --accent-2:#18c3e0; --sky-a:#e4e9ff; --sky-b:#f4f6ff; --star:#2b4bff;
+  --glow:rgba(43,75,255,.18);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#070a18; --surface:#0f1530; --fg:#f1f4ff; --muted:#98a2cc; --line:#212a55;
+  --accent:#7d95ff; --accent-2:#2ee6d0; --sky-a:#10183a; --sky-b:#070a18; --star:#7d95ff;
+  --glow:rgba(125,149,255,.22); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#070a18; --surface:#0f1530; --fg:#f1f4ff; --muted:#98a2cc; --line:#212a55;
+  --accent:#7d95ff; --accent-2:#2ee6d0; --sky-a:#10183a; --sky-b:#070a18; --star:#7d95ff;
+  --glow:rgba(125,149,255,.22); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:22px;position:relative;z-index:2}
+.mark{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--glow);animation:pulse 3.2s ease-in-out infinite}
+.toggle{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:8px 16px;font:inherit;font-size:.9rem;cursor:pointer;transition:border-color .25s,background .25s}
+.toggle:hover{border-color:var(--accent)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-a),var(--sky-b) 85%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:1}
+.intro{padding-block:clamp(48px,9vw,120px) clamp(64px,10vw,140px);max-width:820px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,11vw,8rem);line-height:.95;letter-spacing:-.04em;margin:0 0 28px;text-wrap:balance}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h1 .w span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+h1 .w:nth-child(2) span{animation-delay:.14s}
+.lede{font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--muted);max-width:34em;margin:0;animation:fade 1.2s .5s ease backwards}
+
+
+
+/* portrait */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:center}
+.portrait{position:relative;margin:0 0 clamp(40px,6vw,80px);justify-self:end;width:min(100%,340px);animation:fade 1.2s .3s ease backwards}
+.portrait::before{content:"";position:absolute;inset:8% -6% -6% 8%;border-radius:40px;background:linear-gradient(135deg,var(--accent),var(--accent-2));opacity:.28;filter:blur(36px);z-index:0}
+.portrait img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 8%;border-radius:28px;background:var(--surface);box-shadow:0 0 0 6px var(--surface),0 24px 60px -20px rgba(11,18,48,.45)}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{justify-self:start;width:min(88%,320px);margin-left:0}.intro{padding-bottom:8px}}
+
+/* about */
+.about{padding-block:clamp(56px,8vw,110px) 0}
+.about-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start}
+.about h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+.about-copy p{margin:0 0 18px;color:var(--muted);max-width:34em}
+.about-copy p:first-child{color:var(--fg);font-size:1.15rem}
+.about-copy p.push{color:var(--fg);font-weight:600;border-left:3px solid var(--accent);padding-left:16px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,64px)}
+.field{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.field:hover{transform:translateY(-6px);border-color:var(--accent)}
+.field .icon{width:48px;height:48px;border-radius:15px;margin-bottom:22px}
+.field:hover .icon{transform:rotate(-8deg) scale(1.08);background:var(--accent);color:var(--bg)}
+.field h3{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.015em;line-height:1.15;margin:0 0 8px}
+.field p{margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:980px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.about-top{grid-template-columns:1fr}}
+@media (max-width:520px){.fields{grid-template-columns:1fr}}
+
+
+/* progress bar */
+.progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:100%;transform:scaleX(var(--sp,0));transform-origin:left;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:30}
+
+/* reveal on scroll */
+.rv.pre{opacity:0}
+.rv.in{animation:revealIn .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+@keyframes revealIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* marquee */
+.marquee{background:var(--accent);color:var(--bg);overflow:hidden;margin-top:0;transform:rotate(-1.2deg);margin-block:clamp(48px,7vw,90px) 0;padding-block:18px;white-space:nowrap}
+.track{display:inline-flex;animation:slide 32s linear infinite;will-change:transform}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,3rem);letter-spacing:-.02em;padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
+.track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);opacity:.9}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* process */
+.process{padding-block:clamp(72px,10vw,140px) 0}
+.process-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:start}
+.process-head{position:sticky;top:32px}
+.process h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.process-head p{margin:0;color:var(--muted);max-width:26em}
+.steps{--p:0;position:relative;list-style:none;margin:0;padding:0 0 0 44px;display:flex;flex-direction:column;gap:clamp(36px,6vw,72px)}
+.steps::before,.steps::after{content:"";position:absolute;left:11px;top:6px;width:2px;border-radius:2px}
+.steps::before{bottom:6px;background:var(--line)}
+.steps::after{height:calc((100% - 12px) * var(--p));background:linear-gradient(var(--accent),var(--accent-2))}
+.step{position:relative}
+.step::before{content:"";position:absolute;left:-44px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .4s,border-color .4s,transform .4s}
+.step.done::before{background:var(--accent);border-color:var(--accent);transform:scale(1.15)}
+.step h3{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.1}
+.step p{margin:0;color:var(--muted);max-width:30em}
+
+/* quote */
+.quote{padding-block:clamp(80px,12vw,170px)}
+.quote p{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5.2vw,4rem);line-height:1.12;letter-spacing:-.03em;margin:0;max-width:19em}
+.quote .q{color:var(--line);transition:color .35s}
+.quote .q.lit{color:var(--fg)}
+.quote .q.hl.lit{color:var(--accent)}
+
+/* closing */
+.closing{padding-block:clamp(72px,10vw,140px);text-align:left}
+.closing-card{position:relative;overflow:hidden;border-radius:36px;padding:clamp(32px,6vw,80px);background:linear-gradient(120deg,#a91d2e,#e8542f 70%,#f08a3c);color:#fff;isolation:isolate}
+.closing-card::before,.closing-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14);z-index:-1;animation:drift 14s ease-in-out infinite}
+.closing-card::before{width:340px;height:340px;right:-80px;top:-100px}
+.closing-card::after{width:220px;height:220px;right:22%;bottom:-110px;animation-delay:-6s}
+@keyframes drift{50%{transform:translate(-28px,22px) scale(1.12)}}
+.closing h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,5.5rem);letter-spacing:-.04em;line-height:.98;margin:0 0 16px}
+.closing p{margin:0 0 30px;max-width:30em;font-size:1.1rem;font-weight:500;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.btn.solid{background:#fff;color:#0b1230}
+.btn.line{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn:hover{transform:translateY(-3px)}
+.btn.line:hover{background:#fff;color:#0b1230}
+@media (max-width:860px){.process-grid{grid-template-columns:1fr}.process-head{position:static}}
+
+
+/* idea lab */
+.lab{padding-block:0 clamp(56px,8vw,110px)}
+.lab-card{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lab h2{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 12px}
+.lab-left p{margin:0 0 22px;color:var(--muted);max-width:28em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{font:inherit;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.spark{font:inherit;font-weight:600;padding:12px 22px;border-radius:999px;border:0;background:var(--fg);color:var(--bg);cursor:pointer;transition:transform .3s}
+.spark:hover{transform:rotate(-2deg) scale(1.05)}
+.idea{min-height:220px;border-radius:24px;padding:clamp(22px,4vw,40px);background:linear-gradient(135deg,var(--sky-a),var(--bg));border:1px dashed var(--accent);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.idea small{color:var(--accent);font-weight:600;font-size:.95rem}
+.idea p{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.2;letter-spacing:-.02em;margin:0}
+.idea.pop{animation:pop .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:.2;transform:scale(.94) rotate(-1.5deg)}to{opacity:1;transform:none}}
+@media (max-width:860px){.lab-card{grid-template-columns:1fr}}
+
+/* beliefs */
+.beliefs{padding-block:0 clamp(56px,8vw,110px)}
+.beliefs h2{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.03em;margin:0 0 32px;line-height:1.05}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.belief{border-radius:26px;padding:clamp(24px,4vw,40px);border:1px solid var(--line);background:var(--surface);transition:background .4s,color .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.belief:hover{background:var(--fg);color:var(--bg);transform:scale(1.015)}
+.belief h3{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.025em;line-height:1.05;margin:0 0 10px}
+.belief p{margin:0;color:var(--muted);transition:color .4s;max-width:26em}
+.belief:hover p{color:var(--bg);opacity:.85}
+@media (max-width:700px){.bgrid{grid-template-columns:1fr}}
+
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,6vw,4.6rem);letter-spacing:-.04em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;color:var(--muted);font-size:.95rem;max-width:12em}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+
+/* tips */
+.tips{padding-block:0 clamp(56px,8vw,110px)}
+.tips h2,.challenge h2{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 10px}
+.tips .sub,.challenge .sub{margin:0 0 28px;color:var(--muted);max-width:34em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{font:inherit;font-weight:600;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tipbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;animation:pop .5s cubic-bezier(.2,.8,.2,1) backwards}
+.tip:nth-child(2){animation-delay:.07s}.tip:nth-child(3){animation-delay:.14s}
+.tip h3{font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 8px;line-height:1.2}
+.tip p{margin:0;color:var(--muted);font-size:.96rem}
+@media (max-width:820px){.tipbox{grid-template-columns:1fr}}
+
+/* challenge */
+.challenge{padding-block:0 clamp(56px,8vw,110px)}
+.ch-card{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:clamp(22px,5vw,56px)}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.meter i{display:block;height:100%;width:calc(var(--done,0) / 7 * 100%);background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.days label{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);cursor:pointer;transition:border-color .25s,background .25s}
+.days label:hover{border-color:var(--accent)}
+.days input{position:absolute;opacity:0;pointer-events:none}
+.days .box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;transition:background .3s,border-color .3s,color .3s,transform .3s}
+.days input:checked+.box{background:var(--accent);border-color:var(--accent);color:var(--bg);transform:scale(1.1)}
+.days input:focus-visible+.box{outline:3px solid var(--accent);outline-offset:3px}
+.days li:has(input:checked) label{background:var(--glow);border-color:var(--accent)}
+.days b{font-family:var(--display);margin-right:6px}
+.win{margin:22px 0 0;font-family:var(--display);font-weight:700;font-size:1.3rem;min-height:1.6em;color:var(--accent)}
+.reset{margin-top:6px;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+@media (max-width:700px){.days{grid-template-columns:1fr}}
+button.btn{font:inherit;font-weight:600;cursor:pointer;background:transparent}
+
+/* launcher */
+.launch{padding-block:clamp(56px,8vw,110px)}
+.launch h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.025em;margin:0 0 10px;line-height:1.1}
+.launch>.wrap>p{color:var(--muted);margin:0 0 40px;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.block{--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:300px;padding:28px;border-radius:26px;background:var(--surface);border:1px solid var(--line);text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.block::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx) var(--my),var(--glow),transparent 60%);opacity:0;transition:opacity .3s}
+.block:hover{border-color:var(--accent)}
+.block:hover::before{opacity:1}
+.icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--accent);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.block:hover .icon{transform:rotate(-8deg) scale(1.08);background:var(--accent);color:var(--bg)}
+.icon svg{width:28px;height:28px}
+.block h3{font-family:var(--display);font-weight:700;font-size:1.65rem;letter-spacing:-.02em;line-height:1.1;margin:0 0 8px}
+.block p{margin:0;color:var(--muted);font-size:.98rem}
+.go{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.95rem;margin-top:22px}
+.go svg{width:34px;height:34px;padding:8px;border-radius:50%;border:1px solid var(--line);transition:transform .35s,background .3s,color .3s}
+.block:hover .go svg{transform:translate(3px,-3px);background:var(--fg);color:var(--bg)}
+
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:.35s;z-index:20;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.block{min-height:240px;gap:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="bar">
+      <a class="mark" href="#top"><i></i>Abdul Hadi</a>
+      <button class="toggle" id="theme" type="button">Switch theme</button>
+    </div>
+    <div class="hero-grid">
+    <div class="intro" id="top">
+      <h1><span class="w"><span>Abdul</span></span> <span class="w"><span>Hadi</span></span></h1>
+      <p class="lede">Student, builder, grower, editor. I learn by making things, and I am just getting started.</p>
+    </div>
+    <figure class="portrait"><img src="images/abdul-hadi.jpg" alt="Abdul Hadi in a purple checked shirt, taking a mirror photo with his phone" width="720" height="900"></figure>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Gardening</span><span>Software</span><span>Video editing</span><span>My channel</span><span>Always learning</span>
+  <span>Gardening</span><span>Software</span><span>Video editing</span><span>My channel</span><span>Always learning</span>
+</div></div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-top">
+      <h2>I am a student who never learned how to stay in one lane.</h2>
+      <div class="about-copy">
+        <p>I study, and the rest of my time goes into planting something, coding something, cutting a video or planning the next upload. I do all of it on my own, so every project teaches me a skill the next one needs.</p>
+        <p>A garden teaches patience. Code teaches you to break a huge problem into small ones. Editing teaches you what to leave out. A channel teaches you to show up again tomorrow. I mix all four, and that mix is where my best ideas come from.</p>
+        <p class="push">If someone told you to pick just one thing, don't. Start something small this week, finish it, and let it lead you to the next one.</p>
+      </div>
+    </div>
+    <div class="fields">
+      <div class="field"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 2.5-6.5 7-7 .3 4.5-2.7 7-7 7z"/><path d="M12 15c0-3-2-5-6-5.3-.2 3.5 2 5.3 6 5.3z"/></svg></div><h3>Gardening</h3><p>Slow, hands-on work. I plant, wait, and learn what it really takes to grow something.</p></div>
+      <div class="field"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4"/><path d="m16 8 5 4-5 4"/><path d="m13.5 5-3 14"/></svg></div><h3>Software development</h3><p>I build tools I want to use myself, like the extensions below.</p></div>
+      <div class="field"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/><path d="m10.5 13 3 2-3 2z" fill="currentColor"/></svg></div><h3>Video editing</h3><p>Turning raw footage into something worth watching, one cut at a time.</p></div>
+      <div class="field"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Channel management</h3><p>Planning, publishing, and learning from every single upload.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="num" data-to="4">4</b><span>fields I work in</span></div>
+      <div class="stat"><b class="num" data-to="2">2</b><span>browser extensions built</span></div>
+      <div class="stat"><b class="num" data-to="1">1</b><span>channel I manage</span></div>
+      <div class="stat"><b class="num" data-to="0">0</b><span>teammates. I do it all alone.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap process-grid">
+    <div class="process-head">
+      <h2>How an idea becomes a project</h2>
+      <p>The same loop runs whether I am growing a plant, writing code or cutting a video.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step"><h3>Plant it</h3><p>Every project starts as a small idea that I write down before it disappears.</p></li>
+      <li class="step"><h3>Build it</h3><p>I make a rough first version, even when it looks ugly. Rough and finished beats perfect and imaginary.</p></li>
+      <li class="step"><h3>Polish it</h3><p>I test, edit and cut whatever does not help. This is where a project starts to feel like mine.</p></li>
+      <li class="step"><h3>Share it</h3><p>I publish it on my channel or as an extension and let real people use it.</p></li>
+      <li class="step"><h3>Learn from it</h3><p>What people say tells me what to grow next. Then I plant the next idea.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap"><p id="quote">Creativity is not a talent you are born with. It is a habit you practise by making things, finishing them and sharing them.</p></div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap"><div class="lab-card">
+    <div class="lab-left">
+      <h2>Idea lab</h2>
+      <p>My best projects come from mixing two fields. Pick any two and see what you could make.</p>
+      <div class="chips" id="chips" role="group" aria-label="Pick two fields">
+        <button class="chip" type="button" data-f="garden" aria-pressed="true">Gardening</button>
+        <button class="chip" type="button" data-f="code" aria-pressed="true">Software</button>
+        <button class="chip" type="button" data-f="edit" aria-pressed="false">Video editing</button>
+        <button class="chip" type="button" data-f="channel" aria-pressed="false">Channel</button>
+      </div>
+      <button class="spark" id="spark" type="button">Surprise me</button>
+    </div>
+    <div class="idea" id="idea" aria-live="polite"><small id="ideaTag"></small><p id="ideaText"></p></div>
+  </div></div>
+</section>
+
+<section class="tips" id="tips">
+  <div class="wrap">
+    <h2>Tips if you want to try</h2>
+    <p class="sub">Things I have learned the slow way, so you can start faster. Pick a field.</p>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" type="button" data-t="garden" aria-selected="true">Gardening</button>
+      <button class="tab" role="tab" type="button" data-t="code" aria-selected="false">Software</button>
+      <button class="tab" role="tab" type="button" data-t="edit" aria-selected="false">Video editing</button>
+      <button class="tab" role="tab" type="button" data-t="channel" aria-selected="false">Channel</button>
+    </div>
+    <div class="tipbox" id="tipbox" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="challenge" id="challenge">
+  <div class="wrap"><div class="ch-card">
+    <h2>The 7 day starter challenge</h2>
+    <p class="sub">One small step a day turns an idea into something real. Tick each day as you finish it. Your progress stays in this browser.</p>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="mt"><span id="count">0 of 7 days done</span></div>
+    <ul class="days" id="days"></ul>
+    <p class="win" id="win" aria-live="polite"></p>
+    <button class="reset" id="reset" type="button">Start over</button>
+  </div></div>
+</section>
+
+<main class="launch" id="work">
+  <div class="wrap">
+    <h2>Start here</h2>
+    <p>Here is what I have made so far. Pick a block to open it in a new tab.</p>
+    <div class="grid">
+      <a class="block" data-key="channel" href="#work">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></div>
+        <div><h3>My Channel</h3><p>Watch my latest videos and subscribe for new ones.</p>
+          <div class="go"><span>Open channel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div></div>
+      </a>
+      <a class="block" data-key="namaz" href="#work">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="m17 3 .6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z" fill="currentColor"/></svg></div>
+        <div><h3>Namaz Alarm Extension</h3><p>Prayer time reminders that run right inside your browser.</p>
+          <div class="go"><span>Get the extension</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div></div>
+      </a>
+      <a class="block" data-key="lock" href="#work">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg></div>
+        <div><h3>Browser Lock Extension</h3><p>Keep your browser private and locked when you step away.</p>
+          <div class="go"><span>Get the extension</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div></div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<section class="beliefs">
+  <div class="wrap">
+    <h2>What I believe</h2>
+    <div class="bgrid">
+      <div class="belief"><h3>Finish small things.</h3><p>A finished little project teaches more than a big one I never complete.</p></div>
+      <div class="belief"><h3>Share before you feel ready.</h3><p>Nobody feels ready. Publishing is how you find out what to improve.</p></div>
+      <div class="belief"><h3>Mix your interests.</h3><p>Gardening, code, edits and a channel look unrelated until one idea needs all of them.</p></div>
+      <div class="belief"><h3>Keep showing up.</h3><p>Small steps every week beat a huge burst once a year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap"><div class="closing-card">
+    <h2>Your turn.</h2>
+    <p>Pick one small idea and start it today. Watch my videos, try my extensions, then go make something of your own.</p>
+    <div class="btns"><a class="btn solid" href="#work">See my work</a><a class="btn line" href="#top">Back to top</a><button class="btn line" id="share" type="button">Copy link to share</button></div>
+  </div></div>
+</section>
+
+<footer><div class="wrap"><span>Abdul Hadi</span><span id="year"></span></div></footer>
+<div class="progress" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Paste your links between the quotes. A block opens its link in a new tab. */
+var LINKS = {
+  channel: "https://hadilogy.vercel.app/",
+  namaz:   "https://hadi-prayer-times.vercel.app/",
+  lock:    "https://lock-browse.vercel.app/"
+};
+
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // links and toast
+  var toast = document.getElementById("toast"), tt;
+  function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2400)}
+  document.querySelectorAll(".block").forEach(function(b){
+    var url = LINKS[b.dataset.key];
+    if(url){b.href=url;b.target="_blank";b.rel="noopener noreferrer"}
+    else b.addEventListener("click",function(e){e.preventDefault();say("This link is coming soon.")});
+    // spotlight and tilt
+    b.addEventListener("pointermove",function(e){
+      var r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      b.style.setProperty("--mx",x+"px");b.style.setProperty("--my",y+"px");
+      if(!reduce&&e.pointerType==="mouse"){b.style.setProperty("--ry",((x/r.width-.5)*7)+"deg");b.style.setProperty("--rx",(-(y/r.height-.5)*7)+"deg")}
+    });
+    b.addEventListener("pointerleave",function(){b.style.setProperty("--rx","0deg");b.style.setProperty("--ry","0deg")});
+  });
+
+
+  // scroll effects
+  var prog=document.querySelector(".progress"), stepsEl=document.getElementById("steps"), stepEls=[].slice.call(stepsEl.children);
+  var qEl=document.getElementById("quote"), words=qEl.textContent.trim().split(/\s+/);
+  var hl={"habit":1,"practise":1,"finishing":1};
+  qEl.innerHTML=words.map(function(w){var k=w.replace(/[^a-z]/gi,"").toLowerCase();return '<span class="q'+(hl[k]?' hl':'')+'">'+w+'</span>'}).join(" ");
+  var qs=[].slice.call(qEl.children);
+  function clamp(v){return Math.max(0,Math.min(1,v))}
+  function onScroll(){
+    var vh=window.innerHeight, de=document.documentElement;
+    prog.style.setProperty("--sp",clamp(window.scrollY/(de.scrollHeight-vh||1)));
+    var r=stepsEl.getBoundingClientRect(), mid=vh*.55;
+    stepsEl.style.setProperty("--p",clamp((mid-r.top)/r.height));
+    stepEls.forEach(function(el){el.classList.toggle("done",el.getBoundingClientRect().top<mid)});
+    var q=qEl.getBoundingClientRect(), p=clamp((vh*.85-q.top)/(q.height+vh*.35)), n=Math.round(p*qs.length*1.15);
+    qs.forEach(function(w,i){w.classList.toggle("lit",i<n)});
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);onScroll();
+
+  // reveal on scroll (elements already on screen stay as they are)
+  if(!reduce&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+    [".about h2",".about-copy p",".field",".process h2",".process-head p",".step",".launch h2",".lab-card",".stat",".tips h2",".ch-card",".belief",".launch>.wrap>p",".block",".closing-card"].forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el,i){
+        if(el.getBoundingClientRect().top<window.innerHeight)return;
+        el.classList.add("rv","pre");el.style.setProperty("--d",(i%4)*.1+"s");io.observe(el);
+      });
+    });
+  }
+
+
+  // idea lab
+  var names={garden:"Gardening",code:"Software",edit:"Video editing",channel:"Channel"};
+  var ideas={
+    "code|garden":"Build a small tool that reminds you when each plant needs water.",
+    "edit|garden":"Film a plant growing for a month, then edit it into a 60 second time-lapse.",
+    "channel|garden":"Start a series that follows one garden from seed to harvest.",
+    "code|edit":"Write a script that trims the silent parts out of your raw footage.",
+    "channel|code":"Make a dashboard that shows which of your videos people watch to the end.",
+    "channel|edit":"Remake your best video with a stronger first ten seconds and compare the results."
+  };
+  var sel=["garden","code"], chips=[].slice.call(document.querySelectorAll(".chip")), box=document.getElementById("idea");
+  function showIdea(){
+    var key=sel.slice().sort().join("|");
+    document.getElementById("ideaTag").textContent=names[sel[0]]+" + "+names[sel[1]];
+    document.getElementById("ideaText").textContent=ideas[key];
+    chips.forEach(function(c){c.setAttribute("aria-pressed",sel.indexOf(c.dataset.f)>-1)});
+    box.classList.remove("pop");void box.offsetWidth;if(!reduce)box.classList.add("pop");
+  }
+  chips.forEach(function(c){c.addEventListener("click",function(){
+    var f=c.dataset.f,i=sel.indexOf(f);
+    if(i>-1)return;
+    sel=[sel[1],f];showIdea();
+  })});
+  document.getElementById("spark").addEventListener("click",function(){
+    var keys=Object.keys(ideas),k,cur=sel.slice().sort().join("|");
+    do{k=keys[Math.floor(Math.random()*keys.length)]}while(k===cur&&keys.length>1);
+    sel=k.split("|");showIdea();
+  });
+  showIdea();
+
+
+  // counters
+  var nums=[].slice.call(document.querySelectorAll(".num"));
+  function count(el){var to=+el.dataset.to,t0=null;function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1300,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+  if(!reduce&&"IntersectionObserver" in window){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}})},{threshold:.6});
+    nums.forEach(function(n){if(n.getBoundingClientRect().top>window.innerHeight){n.textContent="0";cio.observe(n)}});
+  }
+
+  // tips
+  var T={
+    garden:[["Start with one easy plant","Mint or basil forgive mistakes. One plant you look after beats ten you forget."],["Check the soil first","Push a finger in. If it is dry, water it. If it is damp, wait a day."],["Take a photo every week","Growth is too slow to see daily. The photos show you how far it came."]],
+    code:[["Build something you will use","A tool you need yourself keeps you going when the code gets hard."],["Make it work, then make it clean","A messy version that runs teaches you more than a perfect plan."],["Read error messages slowly","They usually say exactly what is wrong. Read every word before you search."]],
+    edit:[["Cut the first few seconds","Start where the interesting part starts. Viewers decide very early."],["Fix the audio first","People forgive a rough picture but not bad sound."],["Watch on a phone","Most people will see it there, so check text size and volume on one."]],
+    channel:[["Keep a schedule you can hold","Weekly and steady beats daily for two weeks and then silence."],["Write the title first","If you cannot say what the video is in one line, the video is not ready."],["Read every comment","Questions in the comments are your next video ideas."]]
+  };
+  var tabs=[].slice.call(document.querySelectorAll(".tab")), tb=document.getElementById("tipbox");
+  function tip(k){
+    tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.t===k)});
+    tb.innerHTML=T[k].map(function(x){return '<div class="tip"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("");
+  }
+  tabs.forEach(function(t){t.addEventListener("click",function(){tip(t.dataset.t)})});
+  tip("garden");
+
+  // challenge
+  var D=["Write down three ideas.","Pick the smallest one.","Make a rough first version.","Improve one thing about it.","Show it to one person.","Fix one thing they noticed.","Publish it anywhere."];
+  var dl=document.getElementById("days"), key="hadi-challenge", saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+  dl.innerHTML=D.map(function(d,i){return '<li><label for="d'+i+'"><input type="checkbox" id="d'+i+'"'+(saved.indexOf(i)>-1?" checked":"")+'><span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Day '+(i+1)+'</b>'+d+'</span></label></li>'}).join("");
+  var boxes=[].slice.call(dl.querySelectorAll("input"));
+  function upd(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById("meter").style.setProperty("--done",n);
+    document.getElementById("count").textContent=n+" of 7 days done";
+    document.getElementById("win").textContent=n===7?"You did it. Now tell someone what you made.":"";
+    try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b,i){return b.checked?i:-1}).filter(function(i){return i>-1})))}catch(e){}
+  }
+  boxes.forEach(function(b){b.addEventListener("change",upd)});
+  document.getElementById("reset").addEventListener("click",function(){boxes.forEach(function(b){b.checked=false});upd()});
+  upd();
+
+  // share
+  document.getElementById("share").addEventListener("click",function(){
+    var u=location.href.split("#")[0];
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say("Link copied.")},function(){say("Copy the link from your address bar.")})}
+    else say("Copy the link from your address bar.");
+  });
+
+  // theme toggle
+  var root=document.documentElement;
+  document.getElementById("theme").addEventListener("click",function(){
+    var dark = root.dataset.theme ? root.dataset.theme==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+  });
+
+  // background: drifting colour and a dot grid that bends away from the pointer
+  var c=document.getElementById("sky"), x=c.getContext("2d"), W,H,D, mx=-999,my=-999;
+  function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+  function size(){var r=c.getBoundingClientRect();D=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+  var hero=c.parentNode;
+  hero.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  hero.addEventListener("pointerleave",function(){mx=my=-999});
+  function frame(t){
+    x.clearRect(0,0,W,H);
+    var acc=css("--accent"),acc2=css("--accent-2"),k=reduce?0:t/1000;
+    var blobs=[[.2,.3,acc,.55],[.8,.25,acc2,.45],[.55,.85,acc,.4]];
+    blobs.forEach(function(b,i){
+      var bx=W*b[0]+Math.sin(k*.35+i*2)*W*.07, by=H*b[1]+Math.cos(k*.3+i)*H*.12, r=Math.max(W,H)*.38;
+      var g=x.createRadialGradient(bx,by,0,bx,by,r);
+      g.addColorStop(0,b[2]);g.addColorStop(1,"rgba(0,0,0,0)");
+      x.globalAlpha=.22*b[3]/.55;x.fillStyle=g;x.beginPath();x.arc(bx,by,r,0,6.283);x.fill();
+    });
+    x.globalAlpha=.55;x.fillStyle=css("--star");
+    var gap=34;
+    for(var px=gap/2;px<W;px+=gap)for(var py=gap/2;py<H;py+=gap){
+      var dx=px-mx,dy=py-my,d=Math.sqrt(dx*dx+dy*dy),f=d<140?(1-d/140)*22:0,ox=d?dx/d*f:0,oy=d?dy/d*f:0;
+      x.beginPath();x.arc(px+ox,py+oy,1.2+f*.06,0,6.283);x.fill();
+    }
+    x.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  size();requestAnimationFrame(frame);
+  window.addEventListener("resize",function(){size();if(reduce)requestAnimationFrame(frame)});
+  if(reduce)new MutationObserver(function(){requestAnimationFrame(frame)}).observe(root,{attributes:true});
+})();
+</script>
+
+</body>
+</html>
